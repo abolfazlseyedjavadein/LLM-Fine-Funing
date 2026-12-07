@@ -5,5 +5,3 @@ This CPU-only example uses Python 3.10 or later and the standard library. All th
 Run `python examples/numerical_example.py` from this directory. The script prints cross-entropy and token probabilities before and after the update, then confirms that finite differences agree with eight analytic gradients. Edit `target` or `rate` in `main` to explore a different target or step size. The loss reduction assertion is expected to hold for the default configuration.
 
 This is a three-token, two-feature model with an embedding and a vocabulary projection. Its purpose is to isolate the next-token objective and optimizer step. It omits attention blocks and takes no random samples.
-
-The companion article also uses rticle-training-step.js to recalculate the same update in the browser.
