@@ -5,7 +5,7 @@ from torch.nn.functional import cross_entropy
 
 torch.manual_seed(8)
 torch.set_num_threads(1)
-vocabulary = "birds can fly planes workers report problems blocked exit urgent".split()
+vocabulary = "birds can fly planes workers report problems exit is blocked printer slow".split()
 
 def batch(*sentences):
     return torch.tensor([[vocabulary.index(word) for word in text.split()] for text in sentences])
@@ -35,13 +35,14 @@ def train(model, ids, steps, rate):
         optimizer.step()
 
 original_text = batch("birds can fly", "planes can fly", "workers report problems")
-new_text = batch("workers report urgent", "blocked exit urgent")
+new_text = batch("exit is blocked", "printer is slow")
 model = TinyLM()
 train(model, original_text, steps=45, rate=0.03)
 starting_weights = copy.deepcopy(model.state_dict())
 
 model = TinyLM()
 model.load_state_dict(starting_weights)
+print(f"Original-text loss before adaptation: {loss_on(model, original_text).item():.3f}")
 before = loss_on(model, new_text).item()
 train(model, new_text, steps=30, rate=0.01)
 after = loss_on(model, new_text).item()

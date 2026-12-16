@@ -69,8 +69,9 @@ def train(path):
         model = Adapter(copy.deepcopy(base))
         fit(model, tensors(TRAIN, vocabulary), rate)
         loss = cross_entropy(model(validation[0]), validation[1]).item()
+        print(f"Learning rate {rate}, validation loss {loss:.4f}")
         candidates.append((rate, model, loss))
-    rate, model, _ = max(candidates, key=lambda item: -item[2])
+    rate, model, _ = min(candidates, key=lambda item: item[2])
     path.parent.mkdir(parents=True, exist_ok=True)
     torch.save({"version": "priority-adapter-1", "vocabulary": vocabulary,
                 "weights": model.state_dict()}, path)
@@ -82,7 +83,7 @@ def train(path):
     print(f"Reloaded adapter test accuracy: {accuracy(restored, test):.2f}")
     print("Saved", path)
 
-def serve(path):
+def serve(path, host):
     model, vocabulary = load(path)
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self):
@@ -105,7 +106,7 @@ def serve(path):
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
-    with ThreadingHTTPServer(("0.0.0.0", 8000), Handler) as server:
+    with ThreadingHTTPServer((host, 8000), Handler) as server:
         server.serve_forever()
 
 if __name__ == "__main__":
@@ -113,4 +114,5 @@ if __name__ == "__main__":
     parser.add_argument("--artifact", type=Path, default=Path("priority-adapter.pt"))
     parser.add_argument("--serve", action="store_true")
     args = parser.parse_args()
-    serve(args.artifact) if args.serve else train(args.artifact)
+    parser.add_argument("--host", default="127.0.0.1")
+    serve(args.artifact, args.host) if args.serve else train(args.artifact)

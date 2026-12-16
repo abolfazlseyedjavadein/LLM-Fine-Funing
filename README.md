@@ -42,3 +42,7 @@ The full article index is at [CodeTips Academy](https://codetipsacademy.com/Arti
 - Part 34. [Deploying Fine-Tuned LLMs](articles/article-34-deploy-fine-tuned-llms/README.md)
 - Part 35. [Complete End-to-End LLM Fine-Tuning Project](articles/article-35-end-to-end-fine-tuning-project/README.md)
 - Part 36. [Choosing the Best LLM Fine-Tuning Method](articles/article-36-choose-fine-tuning-method/README.md)
+
+## Small Transformer experiments
+
+Parts 04, 22, 23, 27, 29 and 35 include a second program. In the lesson folder, install the packages with **python -m pip install -r requirements.txt**, then run **python transformer.py**. Each experiment starts with a tiny random GPT-2 and a local vocabulary. Use the printed held-out results to check whether the update helped. Part 18 requires an NVIDIA GPU for training. Run **python lesson.py --dry-run** to preview it on CPU.
